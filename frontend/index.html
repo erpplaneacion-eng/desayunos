@@ -362,13 +362,18 @@
     btn.disabled = true;
     btn.textContent = 'Registrando…';
 
-    // Usamos text/plain para evitar preflight CORS con Apps Script
-    fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(sel),
-      redirect: 'follow'
-    })
+    // Usamos GET con query params — Apps Script redirige los POST externos y pierde el body
+    const params = new URLSearchParams({
+      action:       'save',
+      nombre:       sel.nombre,
+      asistencia:   sel.asistencia,
+      huevos:       sel.huevos,
+      panaderia:    sel.panaderia,
+      bebida:       sel.bebida,
+      observaciones: sel.observaciones
+    });
+
+    fetch(API_URL + '?' + params.toString())
     .then(r => r.json())
     .then(res => {
       if (!res.ok) throw new Error(res.message);

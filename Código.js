@@ -41,17 +41,25 @@ const MENUS = {
   ]
 };
 
-function doGet() {
-  const data = getFormData();
-  return ContentService
-    .createTextOutput(JSON.stringify(data))
-    .setMimeType(ContentService.MimeType.JSON);
-}
+function doGet(e) {
+  const action = e && e.parameter && e.parameter.action;
 
-function doPost(e) {
   try {
-    const payload = JSON.parse(e.postData.contents);
-    const result = saveBreakfastRegistration(payload);
+    let result;
+    if (action === 'save') {
+      const payload = {
+        nombre:      e.parameter.nombre      || '',
+        asistencia:  e.parameter.asistencia  || '',
+        huevos:      e.parameter.huevos      || '',
+        panaderia:   e.parameter.panaderia   || '',
+        bebida:      e.parameter.bebida      || '',
+        observaciones: e.parameter.observaciones || ''
+      };
+      result = saveBreakfastRegistration(payload);
+    } else {
+      result = getFormData();
+    }
+
     return ContentService
       .createTextOutput(JSON.stringify(result))
       .setMimeType(ContentService.MimeType.JSON);
