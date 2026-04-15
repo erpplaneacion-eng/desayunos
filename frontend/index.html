@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Desayuno CHVS</title>
+  <style>
+    :root {
+      --green:    #0f8f63;
+      --green-dk: #0a6948;
+      --green-lt: #e6f7f0;
+      --bg:       #f2f4f6;
+      --white:    #ffffff;
+      --text:     #0d1b12;
+      --muted:    #637068;
+      --border:   #dde3df;
+      --red:      #d32f2f;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box; margin: 0; padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { font-size: 17px; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Header ── */
+    .hdr {
+      background: var(--green);
+      padding: 56px 20px 30px;
+      padding-top: max(56px, calc(env(safe-area-inset-top) + 24px));
+    }
+    .hdr-pill {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+      padding: 5px 13px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .hdr h1 {
+      font-size: 2.1rem; font-weight: 800; color: #fff; line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    .hdr-sub {
+      font-size: 0.85rem; color: rgba(255,255,255,0.72); line-height: 1.5;
+    }
+
+    /* ── Contenido ── */
+    main {
+      padding: 18px 16px;
+      padding-bottom: max(112px, calc(env(safe-area-inset-bottom) + 112px));
+      display: flex; flex-direction: column; gap: 14px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .card-hdr {
+      padding: 16px 18px 13px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px;
+    }
+    .card-ico {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: var(--green-lt);
+      display: grid; place-items: center;
+      font-size: 1.25rem; flex-shrink: 0;
+    }
+    .card-ttl { font-size: 1rem; font-weight: 700; }
+    .card-body { padding: 16px 18px; }
+
+    /* ── Select ── */
+    select {
+      width: 100%;
+      padding: 16px 44px 16px 16px;
+      font-size: 1rem; font-family: inherit; color: var(--text);
+      background: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23637068' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+      border: 1.5px solid var(--border); border-radius: 13px;
+      appearance: none; -webkit-appearance: none; outline: none;
+    }
+    select:focus { border-color: var(--green); }
+
+    /* ── Opciones de asistencia ── */
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt {
+      display: flex; align-items: center; gap: 14px;
+      padding: 17px 15px;
+      border: 1.5px solid var(--border); border-radius: 13px;
+      background: var(--bg); cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      -webkit-user-select: none; user-select: none;
+    }
+    .opt.sel { border-color: var(--green); background: var(--green-lt); }
+    .opt-dot {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 2px solid var(--border); flex-shrink: 0;
+      display: grid; place-items: center;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .opt.sel .opt-dot { border-color: var(--green); background: var(--green); }
+    .opt.sel .opt-dot::after { content:''; width:10px; height:10px; border-radius:50%; background:#fff; }
+    .opt-lbl { font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+    .opt.sel .opt-lbl { color: var(--green-dk); }
+
+    /* ── Chips ── */
+    .chips { display: flex; flex-direction: column; gap: 10px; }
+    .chips.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .chip {
+      min-height: 58px; padding: 14px 12px;
+      border: 1.5px solid var(--border); border-radius: 13px;
+      background: var(--bg); cursor: pointer;
+      font-size: 0.88rem; font-weight: 500; color: var(--text);
+      text-align: center; line-height: 1.35;
+      display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+      -webkit-user-select: none; user-select: none;
+    }
+    .chip:active { opacity: 0.7; }
+    .chip.sel {
+      border-color: var(--green); background: var(--green-lt);
+      color: var(--green-dk); font-weight: 700;
+    }
+
+    /* ── Textarea ── */
+    textarea {
+      width: 100%; padding: 15px;
+      font-size: 1rem; font-family: inherit; color: var(--text);
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 13px;
+      resize: none; outline: none; min-height: 96px; line-height: 1.55;
+    }
+    textarea:focus { border-color: var(--green); }
+    .hint { font-size: 0.75rem; color: var(--muted); margin-top: 8px; }
+
+    /* ── Barra inferior fija ── */
+    .btm {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      padding: 12px 16px;
+      padding-bottom: max(20px, env(safe-area-inset-bottom));
+      background: var(--white); border-top: 1px solid var(--border);
+      z-index: 10;
+    }
+    .btn {
+      width: 100%; height: 62px;
+      background: var(--green); color: #fff;
+      font-size: 1rem; font-weight: 800; letter-spacing: 0.04em;
+      border: none; border-radius: 16px; cursor: pointer;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.88; }
+    .btn:disabled { background: #c8cfc9; cursor: not-allowed; transform: none; }
+
+    /* ── Splash de carga ── */
+    #splash {
+      position: fixed; inset: 0; z-index: 50;
+      background: var(--green);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+      transition: opacity 0.3s;
+    }
+    #splash.out { opacity: 0; pointer-events: none; }
+    .spl-ico { font-size: 3.8rem; }
+    .spl-ttl { font-size: 1.6rem; font-weight: 800; color: #fff; }
+    .spl-sub { font-size: 0.85rem; color: rgba(255,255,255,0.7); }
+    .spin {
+      width: 36px; height: 36px; margin-top: 8px;
+      border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Pantalla de éxito ── */
+    #success {
+      position: fixed; inset: 0; z-index: 49;
+      background: var(--green);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 16px; padding: 40px 28px; text-align: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    }
+    #success.show { opacity: 1; pointer-events: auto; }
+    .suc-ico { font-size: 4.2rem; }
+    .suc-ttl { font-size: 2rem; font-weight: 800; color: #fff; }
+    .suc-msg { font-size: 0.9rem; color: rgba(255,255,255,0.85); line-height: 1.65; max-width: 290px; }
+    .suc-pill {
+      padding: 13px 26px; border-radius: 999px;
+      background: rgba(255,255,255,0.18);
+      font-size: 0.9rem; font-weight: 700; color: #fff;
+    }
+
+    /* ── Toast de error ── */
+    #toast {
+      position: fixed; bottom: 90px; left: 14px; right: 14px; z-index: 60;
+      background: var(--red); color: #fff;
+      padding: 15px 18px; border-radius: 13px;
+      font-size: 0.9rem; font-weight: 600; line-height: 1.4;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.18);
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- Splash -->
+<div id="splash">
+  <div class="spl-ico">☕</div>
+  <div class="spl-ttl">CHVS</div>
+  <div class="spl-sub">Cargando…</div>
+  <div class="spin"></div>
+</div>
+
+<!-- Éxito -->
+<div id="success">
+  <div class="suc-ico">🎉</div>
+  <div class="suc-ttl">¡Listo!</div>
+  <div class="suc-msg" id="sucMsg"></div>
+  <div class="suc-pill" id="sucPill"></div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Header -->
+<header class="hdr">
+  <div class="hdr-pill">☕ CHVS · Desayuno de Integración</div>
+  <h1>¿Qué vas<br>a pedir?</h1>
+  <div class="hdr-sub" id="hdrSub">Cargando evento…</div>
+</header>
+
+<!-- Formulario -->
+<main>
+  <div class="card">
+    <div class="card-hdr"><div class="card-ico">👤</div><div class="card-ttl">Tu nombre</div></div>
+    <div class="card-body">
+      <select id="nombre"><option value="">Selecciona tu nombre…</option></select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-ico">📅</div><div class="card-ttl">¿Asistirás?</div></div>
+    <div class="card-body"><div class="opt-list" id="attList"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-ico">🍳</div><div class="card-ttl">Huevos</div></div>
+    <div class="card-body"><div class="chips" id="gHuevos"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-ico">🥐</div><div class="card-ttl">Panadería</div></div>
+    <div class="card-body"><div class="chips g2" id="gPanaderia"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr"><div class="card-ico">☕</div><div class="card-ttl">Bebida</div></div>
+    <div class="card-body"><div class="chips g2" id="gBebida"></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-hdr">
+      <div class="card-ico">📝</div>
+      <div class="card-ttl">Observaciones <span style="font-weight:400;font-size:0.83rem;color:var(--muted)">(opcional)</span></div>
+    </div>
+    <div class="card-body">
+      <textarea id="obs" maxlength="500" placeholder="Ej: sin mantequilla, alergia a…"></textarea>
+      <div class="hint">Preferencias o restricciones alimentarias.</div>
+    </div>
+  </div>
+</main>
+
+<!-- Botón fijo -->
+<div class="btm">
+  <button class="btn" id="btnSend" disabled>Registrar pedido</button>
+</div>
+
+<script>
+  // ── CONFIGURACIÓN ──────────────────────────────────────────────────────
+  const API_URL = 'https://script.google.com/macros/s/AKfycbwMKaFO0CSqZp4UwIDlW6cH9RF1HLzrB0A4oIsQJOUj4x9K9RbBoV0617BgDsuRo8mRnw/exec';
+  // ───────────────────────────────────────────────────────────────────────
+
+  const sel = { nombre:'', asistencia:'', huevos:'', panaderia:'', bebida:'' };
+  let formData = null;
+
+  const $   = id => document.getElementById(id);
+  const btn = $('btnSend');
+
+  // Cargar datos del backend
+  fetch(API_URL)
+    .then(r => r.json())
+    .then(init)
+    .catch(() => showToast('Error al conectar con el servidor. Intenta de nuevo.'));
+
+  function init(data) {
+    formData = data;
+    $('hdrSub').textContent = data.mesActual + ' · ' + data.tituloActividad;
+
+    // Nombres
+    data.personal.forEach(n => {
+      const o = document.createElement('option');
+      o.value = o.textContent = n;
+      $('nombre').appendChild(o);
+    });
+    $('nombre').addEventListener('change', e => { sel.nombre = e.target.value; refresh(); });
+
+    // Asistencia
+    const ico = ['✅','❌'];
+    data.attendanceOptions.forEach((opt, i) => {
+      const d = document.createElement('div');
+      d.className = 'opt';
+      d.innerHTML = `<div class="opt-dot"></div><div class="opt-lbl">${ico[i]}&nbsp;${opt}</div>`;
+      d.addEventListener('click', () => {
+        $('attList').querySelectorAll('.opt').forEach(x => x.classList.remove('sel'));
+        d.classList.add('sel'); sel.asistencia = opt; refresh();
+      });
+      $('attList').appendChild(d);
+    });
+
+    mkChips('gHuevos',    data.menus.huevos,   'huevos',    false);
+    mkChips('gPanaderia', data.menus.panaderia, 'panaderia', true);
+    mkChips('gBebida',    data.menus.bebidas,   'bebida',    true);
+
+    $('splash').classList.add('out');
+    refresh();
+  }
+
+  function mkChips(gid, items, field, twoCol) {
+    const g = $(gid);
+    if (twoCol) g.classList.add('g2');
+    items.forEach(item => {
+      const c = document.createElement('div');
+      c.className = 'chip'; c.textContent = item;
+      c.addEventListener('click', () => {
+        g.querySelectorAll('.chip').forEach(x => x.classList.remove('sel'));
+        c.classList.add('sel'); sel[field] = item; refresh();
+      });
+      g.appendChild(c);
+    });
+  }
+
+  function refresh() {
+    btn.disabled = !(sel.nombre && sel.asistencia && sel.huevos && sel.panaderia && sel.bebida);
+  }
+
+  btn.addEventListener('click', () => {
+    if (btn.disabled) return;
+    sel.observaciones = $('obs').value.trim();
+    btn.disabled = true;
+    btn.textContent = 'Registrando…';
+
+    // Usamos text/plain para evitar preflight CORS con Apps Script
+    fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify(sel),
+      redirect: 'follow'
+    })
+    .then(r => r.json())
+    .then(res => {
+      if (!res.ok) throw new Error(res.message);
+      $('sucMsg').textContent = res.message + ' Gracias por sumar tu energía a este encuentro.';
+      $('sucPill').textContent = '📅 ' + (formData ? formData.mesActual : '');
+      $('success').classList.add('show');
+    })
+    .catch(err => {
+      btn.disabled = false;
+      btn.textContent = 'Registrar pedido';
+      showToast(err.message || 'Error al enviar el registro.');
+    });
+  });
+
+  let toastTimer;
+  function showToast(msg) {
+    const t = $('toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 5000);
+  }
+</script>
+</body>
+</html>
